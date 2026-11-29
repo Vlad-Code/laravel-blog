@@ -12,7 +12,7 @@
 
             <div class="header-menu grow hidden lg:flex items-center ml-8 mr-8 gap-8">
                 <nav class="2xl:flex gap-8">
-                    <a href="articles.html"
+                    <a href="{{ route('articles.index') }}"
                        class="ml-4 mr-4 text-white hover:text-pink"
                     >
                         Статьи
@@ -21,7 +21,7 @@
             </div><!-- /.header-menu -->
 
             <div class="header-actions flex items-center gap-3 md:gap-5 z-[9999]">
-                <a href="login.html" class="profile hidden xs:flex items-center">
+                <a href="{{ route('loginForm') }}" class="profile hidden xs:flex items-center">
                     <svg aria-hidden="true" class="profile-icon w-8 h-8 text-purple"
                          height="1em" preserveAspectRatio="xMidYMid meet" role="img" viewBox="0 0 32 32" width="1em"
                          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
