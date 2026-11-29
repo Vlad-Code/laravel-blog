@@ -24,7 +24,8 @@
                         required=""
                         autofocus=""
                         autocomplete="email"
-                        placeholder="E-mail">
+                        placeholder="E-mail"
+                        value="{{ old('email') }}">
 
                     @error('email')
                     <div class="mt-3 text-pink text-xxs xs:text-xs">{{ $message }}</div>
@@ -51,7 +52,7 @@
                     </div>
                     <div class="text-xxs md:text-xs">
                         <a class="text-white hover:text-white/70 font-bold"
-                           href="register.html">
+                           href="{{ route('register') }}">
                             Регистрация
                         </a>
                     </div>
