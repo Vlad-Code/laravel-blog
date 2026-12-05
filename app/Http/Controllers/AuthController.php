@@ -40,4 +40,9 @@ class AuthController extends Controller
         ]);
         return redirect()->route('loginForm');
     }
+
+    public function forgot()
+    {
+         return view('auth.forgot');
+    }
 }
