@@ -19,7 +19,7 @@ class AuthController extends Controller
     {
         if (auth()->attempt($request->validated())){
             $request->session()->regenerate();
-            return redirect()->intended(route('articles.index'));
+            return redirect()->route('profile');
         };
         return back()->withErrors([
             'email' => 'Неправильный email или пароль',
@@ -45,4 +45,6 @@ class AuthController extends Controller
     {
          return view('auth.forgot');
     }
+
+
 }

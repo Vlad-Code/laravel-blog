@@ -79,7 +79,7 @@
                 <div class="space-y-3 mt-5">
                     <div class="text-xxs md:text-xs">
                         Есть аккаунт? <a class="text-white hover:text-white/70 font-bold underline underline-offset-4"
-                                         href="{{ route('loginForm') }}">Войти</a>
+                                         href="{{ route('login') }}">Войти</a>
                     </div>
                 </div>
             </div>

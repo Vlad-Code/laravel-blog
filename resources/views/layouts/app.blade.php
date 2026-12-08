@@ -11,6 +11,7 @@
         <link rel="mask-icon" href="safari-pinned-tab.svg" color="#7843E9">
         <meta name="msapplication-TileColor" content="#7843E9">
         <meta name="theme-color" content="#7843E9">
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 
         <title>@yield('title', config('app.name'))</title>

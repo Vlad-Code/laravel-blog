@@ -15,7 +15,7 @@
             </div>
             <div class="max-w-[640px] mt-12 mx-auto p-6 xs:p-8 md:p-12 2xl:p-16 rounded-[20px] bg-purple">
                 <h1 class="mb-5 text-lg font-semibold">Вход в аккаунт</h1>
-                <form class="space-y-3" method="POST" action="{{route('login')}}">
+                <form class="space-y-3" method="POST" action="{{route('login.store')}}">
                     @csrf
                     <input
                         name="email"
