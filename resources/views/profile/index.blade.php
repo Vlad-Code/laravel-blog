@@ -25,17 +25,17 @@
                     <div class="p-4 cursor-pointer rounded-md" :class="{'bg-pink': active === 2}" @click="active = 2"> Изменить пароль</div>
                 </div>
                 <div class="w-full p-6 xs:p-8 md:p-12 2xl:p-16 rounded-[20px] bg-purple">
-                    <form class="space-y-3" x-show="active === 1" method="POST" action="{{ route('profile.personal_data.update') }}">
+                    <form class="space-y-3" x-show="active === 1" method="POST" action="{{ route('profile.personal_data.update')  }}" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
                         <div class="flex items-center justify-between">
-                            <div><input type="file" class="hidden">
+                            <div><input type="file" name="avatar" id="avatar" class="hidden" x-ref="avatarInput">
                                 <div class="mt-2"><img
-                                        src="images/nav/logo.svg"
+                                        src="{{ auth()->user()->avatar ? asset('storage/' . auth()->user()->avatar) : asset('images/nav/logo.svg') }}"
                                         alt="" class="rounded-full h-20 w-20 object-cover"></div>
                             </div>
                             <div class="flex items-center justify-between">
-                                <button class="w-full btn btn-pink mt-2 mr-2" type="button"> Загрузить</button>
+                                <button @click.prevent="$refs.avatarInput.click()" class="w-full btn btn-pink mt-2 mr-2" type="button"> Загрузить</button>
                                 <button class="w-full btn btn-outline mt-2" type="button"> Удалить</button>
                             </div>
                         </div>

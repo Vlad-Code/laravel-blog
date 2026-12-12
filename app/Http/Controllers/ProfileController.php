@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\UserDataRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -15,7 +16,20 @@ class ProfileController extends Controller
 
     public function updatePersonalData(UserDataRequest $request)
     {
-        auth()->user()->update($request->validated());
+
+        $validated = $request->validated();
+        $user = auth()->user();
+
+        if ($request->hasFile('avatar')) {
+            if ($user->avatar) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $path = $request->file('avatar')->store('avatars', 'public');
+
+            $validated['avatar'] = $path;
+        }
+
+        $user->update($validated);
 
         return back()->with('status', 'Ваши данные успешно изменены');
     }

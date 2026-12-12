@@ -32,7 +32,8 @@ class UserDataRequest extends FormRequest
                 'string',
                 'email:dns',
                 'max:255',
-                Rule::unique('users', 'email')->ignore($userId)]
+                Rule::unique('users', 'email')->ignore($userId)],
+            'avatar' => ['nullable','image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
     }
 
