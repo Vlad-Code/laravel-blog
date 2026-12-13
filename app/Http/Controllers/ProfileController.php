@@ -33,4 +33,18 @@ class ProfileController extends Controller
 
         return back()->with('status', 'Ваши данные успешно изменены');
     }
+
+    public function deleteAvatar()
+    {
+
+        $user = auth()->user();
+
+        if ($user->avatar) {
+            Storage::disk('public')->delete($user->avatar);
+        }
+
+        $user->update(['avatar' => null]);
+
+        return back()->with('status', 'Аватар успешно удален');
+    }
 }

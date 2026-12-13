@@ -36,7 +36,13 @@
                             </div>
                             <div class="flex items-center justify-between">
                                 <button @click.prevent="$refs.avatarInput.click()" class="w-full btn btn-pink mt-2 mr-2" type="button"> Загрузить</button>
-                                <button class="w-full btn btn-outline mt-2" type="button"> Удалить</button>
+                                @if(auth()->user()->avatar)
+                                    <button type="submit" form="delete-avatar-form" class="w-full btn btn-outline mt-2" onclick="return confirm('Удалить аватарку?')">
+                                        Удалить
+                                    </button>
+                                @else
+                                    <button class="w-full btn btn-outline mt-2" type="button" disabled>Удалить</button>
+                                @endif
                             </div>
                         </div>
 
@@ -96,6 +102,12 @@
                             </div>
                         </div>
                     </form>
+                    @if(auth()->user()->avatar)
+                        <form id="delete-avatar-form" method="POST" action="{{ route('profile.avatar.delete') }}" class="hidden">
+                            @csrf
+                            @method('DELETE')
+                        </form>
+                    @endif
                 </div>
             </div>
         </div>

@@ -21,6 +21,7 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('art
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile');
     Route::put('/profile', [ProfileController::class, 'updatePersonalData'])->name('profile.personal_data.update');
+    Route::delete('/profile/avatar', [ProfileController::class, 'deleteAvatar'])->name('profile.avatar.delete');
 });
 
 
