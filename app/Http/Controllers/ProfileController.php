@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Requests\UserDataRequest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
@@ -46,5 +48,11 @@ class ProfileController extends Controller
         $user->update(['avatar' => null]);
 
         return back()->with('status', 'Аватар успешно удален');
+    }
+
+    public function updatePassword(PasswordUpdateRequest $request)
+    {
+        auth()->user()->update(['password' => $request->password]);
+        return back()->with('password_status', 'Новый пароль установлен!');
     }
 }
